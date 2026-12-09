@@ -1,0 +1,2404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مغامرة الكلام المباشر وغير المباشر - الجملة الخبرية</title>
+  <style>
+    /* =====================================================================
+       متغيرات التصميم والسمات اللونية المبهجة للمرحلة الإعدادية (يعمل أوفلاين)
+       ===================================================================== */
+    :root {
+      --bg-gradient-start: #eef7ff;
+      --bg-gradient-mid: #f7f4ff;
+      --bg-gradient-end: #fff8ee;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #dbeafe;
+      --secondary: #7c3aed;
+      --secondary-light: #ede9fe;
+      --royal-navy: #0f294a;
+      --royal-blue: #1e3a8a;
+      --gold-accent: #d97706;
+      --gold-light: #fef3c7;
+      --accent: #f59e0b;
+      --accent-light: #fef3c7;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --success-border: #22c55e;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --danger-border: #ef4444;
+      --border: #e2e8f0;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px -5px rgba(37, 99, 235, 0.12), 0 4px 10px -6px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 20px 35px -10px rgba(15, 23, 42, 0.14);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+      --font-ui: "Segoe UI", Tahoma, "Noto Kufi Arabic", "Cairo", Arial, sans-serif;
+      --font-en: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-ui);
+      background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-mid) 52%, var(--bg-gradient-end) 100%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      line-height: 1.7;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    /* =====================================================================
+       الحاوية الرئيسية وشريط الحالة العلوي
+       ===================================================================== */
+    .app-container {
+      max-width: 940px;
+      margin: 0 auto;
+    }
+
+    /* الترويسة المدرسية الرسمية */
+    .school-official-header {
+      background: linear-gradient(135deg, var(--royal-navy) 0%, var(--royal-blue) 58%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .school-official-header::before {
+      content: "";
+      position: absolute;
+      top: -40px;
+      left: -40px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .school-header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      margin-bottom: 14px;
+    }
+
+    .school-emblem-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .school-emblem-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+
+    .school-gov-line {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fde68a;
+      margin-bottom: 2px;
+    }
+
+    .school-name-title {
+      font-size: clamp(1.12rem, 2.5vw, 1.42rem);
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.35;
+    }
+
+    .school-admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .admin-pill-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-sm);
+      padding: 9px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .admin-pill-card.designer-highlight {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(255, 255, 255, 0.12));
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+
+    .admin-role {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .admin-person {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .admin-subrole {
+      font-size: 0.78rem;
+      color: #e2e8f0;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+
+    .brand-badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .best-score-chip {
+      background: var(--accent-light);
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      background: var(--surface-alt);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 6px 13px;
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn:hover {
+      background: var(--primary-light);
+      border-color: #93c5fd;
+      color: var(--primary-dark);
+    }
+
+    /* =====================================================================
+       البطاقات والشاشات الرئيسية
+       ===================================================================== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 24px;
+      margin-bottom: 20px;
+      animation: fadeSlideIn 0.32s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       شاشة البداية الترحيبية
+       ===================================================================== */
+    .hero-header {
+      text-align: center;
+      padding-bottom: 18px;
+      border-bottom: 1px dashed var(--border);
+      margin-bottom: 22px;
+    }
+
+    .hero-emoji {
+      font-size: 3rem;
+      display: inline-block;
+      margin-bottom: 8px;
+      animation: bounceGentle 2.4s infinite ease-in-out;
+    }
+
+    @keyframes bounceGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .hero-title {
+      font-size: clamp(1.55rem, 3.6vw, 2.2rem);
+      font-weight: 900;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .feature-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: right;
+    }
+
+    .feature-box strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .feature-box p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* ملخص قواعد سريع قبل البدء */
+    .quick-rules {
+      background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+
+    .quick-rules-title {
+      font-weight: 800;
+      color: #1e3a8a;
+      margin-bottom: 10px;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rules-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+      font-size: 0.9rem;
+      color: #1e293b;
+    }
+
+    .rules-list li {
+      background: rgba(255, 255, 255, 0.78);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border-right: 4px solid var(--primary);
+    }
+
+    /* بطاقة إدخال اسم الطالب */
+    .student-entry-card {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 2px solid #fcd34d;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .student-entry-label {
+      font-weight: 800;
+      color: #92400e;
+      font-size: 0.96rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .student-name-input {
+      flex: 1;
+      min-width: 230px;
+      padding: 11px 14px;
+      border: 2px solid #f59e0b;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-ui);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: #ffffff;
+      outline: none;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .student-name-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+
+    /* شهادة التقدير الرسمية في شاشة النتيجة */
+    .certificate-frame {
+      background: linear-gradient(180deg, #ffffff 0%, #fffdf7 100%);
+      border: 3px double #d97706;
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 28px rgba(15, 41, 74, 0.09);
+      position: relative;
+      text-align: center;
+    }
+
+    .cert-ribbon {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--royal-navy), var(--royal-blue));
+      color: #fde68a;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 5px 18px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
+    }
+
+    .cert-school-meta {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--royal-navy);
+      margin-bottom: 12px;
+    }
+
+    .cert-student-banner {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      display: inline-block;
+      margin-bottom: 14px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--royal-blue);
+    }
+
+    .cert-signatures {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed #cbd5e1;
+      text-align: center;
+    }
+
+    .cert-sig-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .cert-sig-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 3px;
+    }
+
+    .cert-sig-name {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: var(--royal-navy);
+    }
+
+    .cert-sig-desc {
+      font-size: 0.76rem;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    /* أزرار اللعبة الرئيسية */
+    .btn {
+      font-family: var(--font-ui);
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 13px 24px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.36);
+      transform: translateY(-1px);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.25);
+    }
+
+    .btn-success:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text-main);
+      border: 2px solid var(--border);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: #f8fbff;
+    }
+
+    .start-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* =====================================================================
+       شاشة اللعب: التقدم، الدرجة، المستوى، والبطاقة
+       ===================================================================== */
+    .game-meta-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .progress-text {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .live-score-box {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #93c5fd;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-alt);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 5%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: var(--radius-pill);
+      transition: width 0.35s ease;
+    }
+
+    .question-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .level-badge {
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .level-easy {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .level-medium {
+      background: #dbeafe;
+      color: #1e40af;
+      border: 1px solid #93c5fd;
+    }
+
+    .level-advanced {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .level-challenge {
+      background: #ede9fe;
+      color: #5b21b6;
+      border: 1px solid #c4b5fd;
+    }
+
+    .topic-tag {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+    }
+
+    .question-prompt-ar {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    /* كتلة الجملة الإنجليزية بوضوح واتجاه يسار-إلى-يمين LTR */
+    .english-sentence-box {
+      direction: ltr;
+      text-align: left;
+      font-family: var(--font-en);
+      background: linear-gradient(135deg, #f8fafc, #eff6ff);
+      border: 2px solid #cbd5e1;
+      border-left: 6px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      font-size: clamp(1.05rem, 2.3vw, 1.28rem);
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 20px;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    /* =====================================================================
+       الاختيارات المتعددة
+       ===================================================================== */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .option-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+      font-family: var(--font-en);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f0f7ff;
+      transform: translateX(-3px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      direction: ltr;
+      text-align: left;
+      flex: 1;
+    }
+
+    .option-key {
+      min-width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      color: var(--text-main);
+      font-family: var(--font-ui);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-text {
+      direction: ltr;
+      text-align: left;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .option-status-icon {
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* حالات التغذية الراجعة الفورية على الاختيارات */
+    .option-btn.correct-choice {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: #14532d;
+    }
+
+    .option-btn.correct-choice .option-key {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong-choice {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: #7f1d1d;
+    }
+
+    .option-btn.wrong-choice .option-key {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .option-btn.dimmed-choice {
+      opacity: 0.62;
+    }
+
+    /* =====================================================================
+       صندوق التغذية الراجعة والشرح الفوري
+       ===================================================================== */
+    .feedback-box {
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      border: 2px solid transparent;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    .feedback-box.is-correct {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+
+    .feedback-box.is-wrong {
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+
+    .feedback-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 1.08rem;
+      margin-bottom: 10px;
+    }
+
+    .feedback-box.is-correct .feedback-header {
+      color: #15803d;
+    }
+
+    .feedback-box.is-wrong .feedback-header {
+      color: #b91c1c;
+    }
+
+    .correct-answer-banner {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+    }
+
+    .correct-answer-banner .label-ar {
+      font-weight: 800;
+      color: #166534;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .correct-answer-banner .en-val {
+      direction: ltr;
+      text-align: left;
+      display: block;
+      font-family: var(--font-en);
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 1rem;
+    }
+
+    .explanation-ar {
+      font-size: 0.95rem;
+      color: #1e293b;
+      margin-bottom: 10px;
+    }
+
+    .distractors-note {
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.89rem;
+      color: #334155;
+      border-right: 4px solid var(--accent);
+    }
+
+    .distractors-note strong {
+      color: #92400e;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .game-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .shortcut-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       شاشة النتيجة النهائية ومراجعة الإجابات
+       ===================================================================== */
+    .summary-hero {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 1px dashed var(--border);
+      margin-bottom: 22px;
+    }
+
+    .score-circle {
+      width: 146px;
+      height: 146px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+      border: 6px solid var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .score-number {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.1;
+    }
+
+    .score-denom {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .percentage-pill {
+      display: inline-block;
+      background: var(--secondary-light);
+      color: #5b21b6;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .encouragement-msg {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-card .val {
+      font-size: 1.4rem;
+      font-weight: 900;
+    }
+
+    .stat-card.ok .val { color: var(--success); }
+    .stat-card.bad .val { color: var(--danger); }
+    .stat-card.best .val { color: var(--primary-dark); }
+
+    .stat-card .lbl {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filter-tab {
+      background: var(--surface-alt);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 7px 14px;
+      font-family: var(--font-ui);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      background: var(--surface-soft);
+    }
+
+    .review-item.item-correct {
+      border-right: 5px solid var(--success);
+    }
+
+    .review-item.item-wrong {
+      border-right: 5px solid var(--danger);
+      background: #fffafa;
+    }
+
+    .review-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .status-tag-ok {
+      color: #15803d;
+      background: #dcfce7;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+    }
+
+    .status-tag-bad {
+      color: #b91c1c;
+      background: #fee2e2;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+    }
+
+    .review-q-en {
+      direction: ltr;
+      text-align: left;
+      font-family: var(--font-en);
+      font-weight: 700;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .review-answers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
+    .ans-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+    }
+
+    .ans-box .ans-title {
+      font-weight: 800;
+      font-size: 0.82rem;
+      margin-bottom: 3px;
+      display: block;
+    }
+
+    .ans-box .ans-en {
+      direction: ltr;
+      text-align: left;
+      display: block;
+      font-family: var(--font-en);
+      font-weight: 600;
+    }
+
+    /* إشعار عائم بسيط للنسخ أو الحفظ */
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.92rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 999;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 10px;
+      }
+      .card {
+        padding: 16px;
+        border-radius: var(--radius-md);
+      }
+      .btn {
+        width: 100%;
+      }
+      .game-footer-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- الترويسة المدرسية الرسمية -->
+    <section class="school-official-header" aria-label="بيانات المدرسة والإدارة">
+      <div class="school-header-top">
+        <div class="school-emblem-wrap">
+          <div class="school-emblem-icon" aria-hidden="true">🏫</div>
+          <div>
+            <div class="school-gov-line">محافظة أسوان • مركز كوم امبو • قرية سلوا بحري</div>
+            <h2 class="school-name-title">مدرسة الشهيد أحمد إبراهيم حسب الله الإعدادية بنين</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="school-admin-grid">
+        <div class="admin-pill-card">
+          <span class="admin-role">مدير المدرسة</span>
+          <span class="admin-person">الأستاذ / عبد الله أحمد علي</span>
+        </div>
+        <div class="admin-pill-card">
+          <span class="admin-role">وكيل المدرسة</span>
+          <span class="admin-person">الأستاذة / سحر عبد الرسول</span>
+        </div>
+        <div class="admin-pill-card designer-highlight">
+          <span class="admin-role">إعداد وتصميم</span>
+          <span class="admin-person">ميس / هويدا عبد العليم</span>
+          <span class="admin-subrole">معلم خبير لغة إنجليزية ورئيس فريق التحول الرقمي بالمدرسة</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- شريط الحالة العلوي -->
+    <header class="top-bar">
+      <div class="brand-title">
+        <span>🎓 منصة اللغة الإنجليزية التفاعلية</span>
+        <span class="brand-badge">المرحلة الإعدادية • يعمل بدون نت</span>
+      </div>
+      <div class="top-controls">
+        <div class="best-score-chip" id="bestScoreChip" title="أعلى درجة تم تحقيقها على هذا الجهاز">
+          <span>🏆 أعلى درجة:</span>
+          <span id="bestScoreValue">0 / 20</span>
+        </div>
+        <button type="button" class="icon-btn" id="soundToggleBtn" aria-pressed="true" title="تشغيل أو كتم المؤثرات الصوتية">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel">الصوت مفعل</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         الشاشة 1: شاشة البداية الترحيبية
+         =================================================================== -->
+    <section class="card" id="startScreen">
+      <div class="hero-header">
+        <div class="hero-emoji">💬➡️📝</div>
+        <h1 class="hero-title">لعبة الكلام المباشر وغير المباشر (الجملة الخبرية)</h1>
+        <p class="hero-subtitle">
+          اختبر مهاراتك في تحويل الجمل الخبرية (Statements) بين الكلام المباشر <strong>Direct Speech</strong> وغير المباشر <strong>Reported / Indirect Speech</strong> عبر <strong>20 سؤالاً</strong> متدرجة من السهل إلى التحدي.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-box">
+          <strong>📈 4 مستويات متدرجة</strong>
+          <p>نبدأ بأسئلة سهلة ومباشرة ثم ننتقل إلى المتوسط والمتقدم والتحدي خطوة بخطوة.</p>
+        </div>
+        <div class="feature-box">
+          <strong>⚡ تصحيح وشرح فوري</strong>
+          <p>تعرف فور اختيارك على صحة إجابتك وسبب صحة الحل وسبب خطأ البدائل الأخرى.</p>
+        </div>
+        <div class="feature-box">
+          <strong>📊 تقرير ودرجة من 20</strong>
+          <p>احصل على درجتك النهائية مع مراجعة شاملة وإمكانية نسخ التقرير لمعلمك أو ولي أمرك.</p>
+        </div>
+      </div>
+
+      <div class="quick-rules">
+        <div class="quick-rules-title">📌 تذكرة سريعة قبل بدء المغامرة:</div>
+        <ul class="rules-list">
+          <li><strong>فعل القول مضارع:</strong> إذا كان <span dir="ltr">says</span> مضارعاً غالباً لا نغيّر زمن الجملة داخل الأقواس، بل نضبط الضمائر فقط.</li>
+          <li><strong>فعل القول ماضٍ (<span dir="ltr">said / said to</span>):</strong> نرجع الزمن خطوة للماضي (مضارع ← ماضٍ، ماضٍ بسيط ← ماضٍ تام).</li>
+          <li><strong>الحقائق العلمية:</strong> الجملة التي تعبر عن حقيقة علمية ثابتة تبقى كما هي في المضارع البسيط.</li>
+          <li><strong>الظروف والإشارات:</strong> <span dir="ltr">now → then</span>، <span dir="ltr">yesterday → the day before</span>، <span dir="ltr">tomorrow → the next day</span>، <span dir="ltr">here → there</span>.</li>
+        </ul>
+      </div>
+
+      <div class="student-entry-card">
+        <label for="studentNameInput" class="student-entry-label">
+          <span>✍️ اسم الطالب (ليظهر في شهادة التقدير والتقرير):</span>
+        </label>
+        <input
+          type="text"
+          id="studentNameInput"
+          class="student-name-input"
+          placeholder="اكتب اسمك الثلاثي هنا... (اختياري)"
+          maxlength="60"
+        />
+      </div>
+
+      <div class="start-actions">
+        <button type="button" class="btn btn-primary" id="startGameBtn">
+          <span>🚀 ابدأ اللعبة الآن (20 سؤالاً)</span>
+        </button>
+        <button type="button" class="btn btn-outline hidden" id="resumeGameBtn">
+          <span>⏯️ استكمال الجولة المحفوظة</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         الشاشة 2: شاشة اللعب والأسئلة
+         =================================================================== -->
+    <section class="card hidden" id="gameScreen">
+      <div class="game-meta-header">
+        <div class="progress-text" id="questionCounter">السؤال 1 من 20</div>
+        <div class="live-score-box">
+          <span>⭐ الدرجة:</span>
+          <span id="liveScoreText">0 / 20</span>
+        </div>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="1" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="question-top-row">
+        <span class="level-badge level-easy" id="levelBadge">🟢 المستوى: سهل</span>
+        <span class="topic-tag" id="topicTag">القاعدة: فعل القول المضارع</span>
+      </div>
+
+      <div class="question-prompt-ar" id="questionPromptAr"></div>
+
+      <div class="english-sentence-box" id="questionSentenceEn" dir="ltr"></div>
+
+      <div class="options-list" id="optionsList" role="group" aria-label="اختيارات السؤال"></div>
+
+      <!-- صندوق التصحيح والشرح الفوري -->
+      <div class="feedback-box hidden" id="feedbackBox" aria-live="polite">
+        <div class="feedback-header" id="feedbackHeader"></div>
+        <div class="correct-answer-banner" id="correctAnswerBanner">
+          <span class="label-ar">✅ الإجابة الصحيحة:</span>
+          <span class="en-val" id="feedbackCorrectEn" dir="ltr"></span>
+        </div>
+        <div class="explanation-ar" id="feedbackExplanation"></div>
+        <div class="distractors-note" id="feedbackDistractors"></div>
+      </div>
+
+      <div class="game-footer-actions">
+        <span class="shortcut-hint" id="shortcutHint">اختر أحد البدائل الأربعة للتحقق الفوري من إجابتك.</span>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline" id="quitToStartBtn">الرئيسية</button>
+          <button type="button" class="btn btn-success hidden" id="nextQuestionBtn">السؤال التالي ⬅️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         الشاشة 3: شاشة النتيجة النهائية ومراجعة الأسئلة
+         =================================================================== -->
+    <section class="card hidden" id="summaryScreen">
+      <div class="certificate-frame">
+        <div class="cert-ribbon">🏅 شهادة تقدير ونتيجة التقييم الإلكتروني</div>
+        <div class="cert-school-meta">
+          محافظة أسوان - مركز كوم امبو - قرية سلوا بحري<br />
+          مدرسة الشهيد أحمد إبراهيم حسب الله الإعدادية بنين
+        </div>
+        <div class="cert-student-banner" id="certStudentNameDisplay">الطالب المتميز / بطل المرحلة الإعدادية</div>
+
+        <div class="summary-hero" style="border-bottom: none; padding-bottom: 6px; margin-bottom: 10px;">
+          <div class="score-circle" id="scoreCircle">
+            <div class="score-number" id="finalScoreNum">0</div>
+            <div class="score-denom">من 20</div>
+          </div>
+          <div class="percentage-pill" id="finalPercentage">0%</div>
+          <h2 class="hero-title" style="font-size: 1.5rem; margin-bottom: 8px;" id="summaryTitle">انتهت الجولة!</h2>
+          <p class="encouragement-msg" id="encouragementMsg"></p>
+        </div>
+
+        <div class="cert-signatures">
+          <div class="cert-sig-box">
+            <div class="cert-sig-title">تصميم وإعداد</div>
+            <div class="cert-sig-name">ميس / هويدا عبد العليم</div>
+            <div class="cert-sig-desc">معلم خبير لغة إنجليزية ورئيس فريق التحول الرقمي بالمدرسة</div>
+          </div>
+          <div class="cert-sig-box">
+            <div class="cert-sig-title">وكيل المدرسة</div>
+            <div class="cert-sig-name">الأستاذة / سحر عبد الرسول</div>
+          </div>
+          <div class="cert-sig-box">
+            <div class="cert-sig-title">يُعتمد / مدير المدرسة</div>
+            <div class="cert-sig-name">الأستاذ / عبد الله أحمد علي</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-stats">
+        <div class="stat-card ok">
+          <div class="val" id="statCorrect">0</div>
+          <div class="lbl">إجابات صحيحة</div>
+        </div>
+        <div class="stat-card bad">
+          <div class="val" id="statWrong">0</div>
+          <div class="lbl">إجابات تحتاج مراجعة</div>
+        </div>
+        <div class="stat-card best">
+          <div class="val" id="statBest">0 / 20</div>
+          <div class="lbl">أعلى درجة مسجلة</div>
+        </div>
+      </div>
+
+      <div class="summary-actions">
+        <button type="button" class="btn btn-primary" id="playAgainBtn">
+          <span>🔄 إعادة المحاولة</span>
+        </button>
+        <button type="button" class="btn btn-success" id="copyReportBtn">
+          <span>📋 نسخ التقرير / حفظ النتيجة</span>
+        </button>
+      </div>
+
+      <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 12px;">📖 مراجعة تفصيلية لجميع الأسئلة وتوضيح الأخطاء</h3>
+
+      <div class="filter-tabs" role="tablist" aria-label="تصفية الأسئلة في المراجعة">
+        <button type="button" class="filter-tab active" data-filter="all">الكل (20)</button>
+        <button type="button" class="filter-tab" data-filter="wrong">الأخطاء فقط (<span id="wrongFilterCount">0</span>)</button>
+        <button type="button" class="filter-tab" data-filter="correct">الصحيحة فقط (<span id="correctFilterCount">0</span>)</button>
+      </div>
+
+      <div class="review-list" id="reviewList"></div>
+    </section>
+  </div>
+
+  <!-- إشعار منبثق بدون استخدام alert -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <script>
+    /**
+     * بنك الأسئلة العشرين المتدرجة من السهل إلى التحدي حول:
+     * الكلام المباشر وغير المباشر - الجملة الخبرية (Direct & Indirect Speech Statements)
+     * مناسب لطلاب المرحلة الإعدادية.
+     */
+    const QUESTIONS = [
+      // ---------------- المستوى 1: سهل (الأسئلة 1 - 5) ----------------
+      {
+        id: 1,
+        level: "easy",
+        levelLabel: "🟢 المستوى: سهل",
+        topic: "فعل القول المضارع (says)",
+        promptAr: "اختر التحويل الصحيح للجملة التالية إلى الكلام غير المباشر:",
+        sentenceEn: 'Ali says, "I like reading stories."',
+        options: [
+          "Ali says that he likes reading stories.",
+          "Ali said that he liked reading stories.",
+          "Ali says that I like reading stories.",
+          "Ali says that he like reading stories."
+        ],
+        correctIndex: 0,
+        explanation: "لأن فعل القول (says) في زمن المضارع، لا نغيّر زمن الجملة داخل الأقواس (likes يبقى مضارعاً بسيطاً)، ونحوّل الضمير (I) إلى (he) ليعود على Ali، ونضيف (s) للفعل مع المفرد الغائب (he likes).",
+        distractorsNote: "البديل الثاني غيّر الزمن إلى الماضي خطأً بسبب وجود says، والبديل الثالث لم يغيّر الضمير I، والبديل الرابع نسي حرف (s) مع المفرد he."
+      },
+      {
+        id: 2,
+        level: "easy",
+        levelLabel: "🟢 المستوى: سهل",
+        topic: "المضارع البسيط ← الماضي البسيط",
+        promptAr: "اختر الصياغة الصحيحة في الكلام غير المباشر:",
+        sentenceEn: 'Samy said, "I play football every Friday."',
+        options: [
+          "Samy said that he plays football every Friday.",
+          "Samy said that he played football every Friday.",
+          "Samy said that he had played football every Friday.",
+          "Samy says that he played football every Friday."
+        ],
+        correctIndex: 1,
+        explanation: "فعل القول (said) في الماضي، لذلك نرجع المضارع البسيط (play) خطوة للوراء إلى الماضي البسيط (played)، ونحوّل (I) إلى (he).",
+        distractorsNote: "البديل الأول أبقى الفعل في المضارع، والثالث نقله إلى الماضي التام دون مبرر (لا يوجد ماضٍ سابق)، والرابع غيّر says."
+      },
+      {
+        id: 3,
+        level: "easy",
+        levelLabel: "🟢 المستوى: سهل",
+        topic: "المضارع المستمر ← الماضي المستمر",
+        promptAr: "حوّل الجملة التالية إلى الكلام غير المباشر:",
+        sentenceEn: 'Mona said, "I am writing my homework."',
+        options: [
+          "Mona said that she is writing her homework.",
+          "Mona said that I was writing my homework.",
+          "Mona said that she was writing her homework.",
+          "Mona said that she were writing her homework."
+        ],
+        correctIndex: 2,
+        explanation: "نحوّل الضمير (I) إلى (she) و(my) إلى (her) لتناسب Mona، ونحوّل (am writing) من المضارع المستمر إلى الماضي المستمر (was writing).",
+        distractorsNote: "البديل الأول لم يغيّر is writing إلى الماضي، والثاني أبقى الضمائر I / my كما هي، والرابع استخدم were بدلاً من was مع المفرد she."
+      },
+      {
+        id: 4,
+        level: "easy",
+        levelLabel: "🟢 المستوى: سهل",
+        topic: "will ← would و tomorrow ← the next day",
+        promptAr: "اختر الجملة غير المباشرة الصحيحة:",
+        sentenceEn: 'Heba said to me, "I will visit Aswan tomorrow."',
+        options: [
+          "Heba told me that she will visit Aswan tomorrow.",
+          "Heba told me that she would visit Aswan the next day.",
+          "Heba said to me that she would visit Aswan tomorrow.",
+          "Heba told me that I would visit Aswan the next day."
+        ],
+        correctIndex: 1,
+        explanation: "تتحول (said to me) غالباً إلى (told me)، وتتحول (will) إلى (would)، وتتحول (tomorrow) إلى (the next day) مع تحويل (I) إلى (she).",
+        distractorsNote: "البديل الأول لم يحوّل will وtomorrow، والثالث لم يغيّر tomorrow، والرابع غيّر I إلى I بدلاً من she."
+      },
+      {
+        id: 5,
+        level: "easy",
+        levelLabel: "🟢 المستوى: سهل",
+        topic: "المضارع التام ← الماضي التام",
+        promptAr: "ما الصياغة الصحيحة في غير المباشر للجملة التالية؟",
+        sentenceEn: 'Omar said, "I have finished my project."',
+        options: [
+          "Omar said that he has finished his project.",
+          "Omar said that he finished his project.",
+          "Omar said that he had finished his project.",
+          "Omar said that he had finish his project."
+        ],
+        correctIndex: 2,
+        explanation: "عند التحويل من الماضي، يتحول المضارع التام (have finished) إلى الماضي التام (had finished)، وتصبح (I → he) و(my → his).",
+        distractorsNote: "البديل الأول أبقى has finished مضارعاً، والثاني جعله ماضياً بسيطاً فقط، والرابع كتب finish خطأً بدلاً من التصريف الثالث finished."
+      },
+
+      // ---------------- المستوى 2: متوسط (الأسئلة 6 - 10) ----------------
+      {
+        id: 6,
+        level: "medium",
+        levelLabel: "🔵 المستوى: متوسط",
+        topic: "الماضي البسيط ← الماضي التام + ظرف الزمان",
+        promptAr: "اختر التحويل الصحيح للجملة التالية:",
+        sentenceEn: 'Nadia said, "I bought a new bag yesterday."',
+        options: [
+          "Nadia said that she bought a new bag yesterday.",
+          "Nadia said that she had bought a new bag the day before.",
+          "Nadia said that she has bought a new bag the day before.",
+          "Nadia said that she had buy a new bag the day before."
+        ],
+        correctIndex: 1,
+        explanation: "في الجملة الخبرية بعد فعل قول ماضٍ، يتحول الماضي البسيط (bought) إلى الماضي التام (had bought)، وتتحول (yesterday) إلى (the day before).",
+        distractorsNote: "البديل الأول أبقى bought وyesterday دون تحويل، والثالث استخدم has bought، والرابع استخدم buy غير المصرّفة بعد had."
+      },
+      {
+        id: 7,
+        level: "medium",
+        levelLabel: "🔵 المستوى: متوسط",
+        topic: "الحقائق العلمية الثابتة",
+        promptAr: "اختر الصياغة الصحيحة في غير المباشر:",
+        sentenceEn: 'The teacher said, "Water boils at 100 degrees Celsius."',
+        options: [
+          "The teacher said that water boiled at 100 degrees Celsius.",
+          "The teacher said that water had boiled at 100 degrees Celsius.",
+          "The teacher said that water boils at 100 degrees Celsius.",
+          "The teacher said that water is boiling at 100 degrees Celsius."
+        ],
+        correctIndex: 2,
+        explanation: "الجملة تعبّر عن حقيقة علمية ثابتة (غليان الماء عند 100 درجة مئوية)، لذلك يبقى الفعل (boils) في المضارع البسيط حتى لو كان فعل القول (said) ماضياً.",
+        distractorsNote: "البديلان الأول والثاني غيّرا زمن الحقيقة العلمية إلى الماضي، والرابع غيّرها إلى المضارع المستمر."
+      },
+      {
+        id: 8,
+        level: "medium",
+        levelLabel: "🔵 المستوى: متوسط",
+        topic: "can ← could واسم الإشارة this ← that",
+        promptAr: "حوّل الجملة التالية إلى غير المباشر:",
+        sentenceEn: 'Karim said to his sister, "I can help you with this box."',
+        options: [
+          "Karim told his sister that he could help her with that box.",
+          "Karim told his sister that he can help her with that box.",
+          "Karim told his sister that he could help you with this box.",
+          "Karim said his sister that he could help her with that box."
+        ],
+        correctIndex: 0,
+        explanation: "نحوّل (said to → told)، و(I → he)، و(can → could)، و(you → her) لأن المخاطب (his sister)، و(this → that).",
+        distractorsNote: "البديل الثاني لم يحوّل can إلى could، والثالث لم يحوّل you وthis، والرابع كتب said his sister دون حرف جر أو told."
+      },
+      {
+        id: 9,
+        level: "medium",
+        levelLabel: "🔵 المستوى: متوسط",
+        topic: "المضارع المستمر + now ← then",
+        promptAr: "اختر الجملة الصحيحة في الكلام غير المباشر:",
+        sentenceEn: 'Salma said, "We are going to the club now."',
+        options: [
+          "Salma said that we are going to the club now.",
+          "Salma said that they were going to the club now.",
+          "Salma said that they were going to the club then.",
+          "Salma said that they are going to the club then."
+        ],
+        correctIndex: 2,
+        explanation: "تتحول (We) إلى (they)، وتتحول (are going) إلى (were going)، وتتحول كلمة (now) إلى (then).",
+        distractorsNote: "البديل الأول لم يغيّر أي عنصر، والثاني لم يغيّر now إلى then، والرابع أبقى are going في المضارع."
+      },
+      {
+        id: 10,
+        level: "medium",
+        levelLabel: "🔵 المستوى: متوسط",
+        topic: "نفي المضارع البسيط (don't → didn't)",
+        promptAr: "اختر التحويل الصحيح للجملة التالية:",
+        sentenceEn: 'Youssef said, "I don\'t like coffee."',
+        options: [
+          "Youssef said that he doesn't like coffee.",
+          "Youssef said that he didn't like coffee.",
+          "Youssef said that he didn't liked coffee.",
+          "Youssef said that he hadn't liked coffee."
+        ],
+        correctIndex: 1,
+        explanation: "نفي المضارع البسيط (don't like) يتحول في غير المباشر الماضي إلى (didn't like) مع بقاء الفعل الأساسي (like) في المصدر بعد didn't، وتحويل (I → he).",
+        distractorsNote: "البديل الأول أبقاه مضارعاً، والثالث أخطأ بوضع الفعل (liked) في الماضي بعد didn't، والرابع غيّره إلى ماضٍ تام منفي."
+      },
+
+      // ---------------- المستوى 3: متقدم (الأسئلة 11 - 15) ----------------
+      {
+        id: 11,
+        level: "advanced",
+        levelLabel: "🟠 المستوى: متقدم",
+        topic: "الماضي التام + here ... ago ← there ... before",
+        promptAr: "اختر الصياغة الصحيحة في غير المباشر:",
+        sentenceEn: 'Ramy said, "I put my keys here two days ago."',
+        options: [
+          "Ramy said that he put his keys here two days ago.",
+          "Ramy said that he had put his keys there two days ago.",
+          "Ramy said that he had put his keys there two days before.",
+          "Ramy said that he was putting his keys there two days before."
+        ],
+        correctIndex: 2,
+        explanation: "الفعل (put) تصريفاته الثلاثة متشابهة (put - put - put)، وفي غير المباشر يصبح ماضياً تاماً (had put)، وتتحول (my → his)، (here → there)، و(ago → before).",
+        distractorsNote: "البديل الأول لم يغيّر الأزمنة والظروف، والثاني أبقى ago دون تحويلها إلى before، والرابع غيّر الزمن إلى ماضٍ مستمر."
+      },
+      {
+        id: 12,
+        level: "advanced",
+        levelLabel: "🟠 المستوى: متقدم",
+        topic: "التحويل العكسي من غير المباشر إلى المباشر",
+        promptAr: "حوّل الجملة التالية إلى الكلام المباشر:",
+        sentenceEn: 'Dina told me that she was tired that night.',
+        options: [
+          'Dina said to me, "I am tired tonight."',
+          'Dina said to me, "She was tired tonight."',
+          'Dina said to me, "I was tired that night."',
+          'Dina said to me, "I am tired that night."'
+        ],
+        correctIndex: 0,
+        explanation: "في التحويل العكسي (من غير المباشر إلى المباشر): تعود (told me) إلى (said to me)، و(she) إلى (I)، و(was) إلى (am)، و(that night) إلى (tonight).",
+        distractorsNote: "البديل الثاني لم يغيّر الضمير she إلى I، والثالث لم يرجع was وthat night إلى المباشر، والرابع أبقى that night."
+      },
+      {
+        id: 13,
+        level: "advanced",
+        levelLabel: "🟠 المستوى: متقدم",
+        topic: "المضارع التام المستمر ← الماضي التام المستمر",
+        promptAr: "اختر الصياغة الصحيحة في غير المباشر:",
+        sentenceEn: 'Fady said, "I have been studying English for three years."',
+        options: [
+          "Fady said that he has been studying English for three years.",
+          "Fady said that he was studying English for three years.",
+          "Fady said that he had been studying English for three years.",
+          "Fady said that he had studied English for three years."
+        ],
+        correctIndex: 2,
+        explanation: "المضارع التام المستمر (have been studying) يتحول عند التحويل بعد فعل قول ماضٍ إلى الماضي التام المستمر (had been studying)، مع تحويل (I → he).",
+        distractorsNote: "البديل الأول أبقى has been مضارعاً، والثاني جعله ماضياً مستمراً فقط، والرابع غيّره إلى ماضٍ تام بسيط دون استمرارية."
+      },
+      {
+        id: 14,
+        level: "advanced",
+        levelLabel: "🟠 المستوى: متقدم",
+        topic: "must ← had to + this week ← that week",
+        promptAr: "اختر التحويل الصحيح للجملة التالية:",
+        sentenceEn: 'Sara said, "I must finish my report this week."',
+        options: [
+          "Sara said that she must finish her report that week.",
+          "Sara said that she had to finish her report that week.",
+          "Sara said that she had to finished her report that week.",
+          "Sara said that she has to finish her report this week."
+        ],
+        correctIndex: 1,
+        explanation: "تتحول (must) الدالة على إلزام في الحاضر إلى (had to) متبوعة بالمصدر (finish)، وتتحول الضمائر (I → she / my → her) و(this week → that week).",
+        distractorsNote: "البديل الأول أبقى must دون تحويل، والثالث كتب finished خطأً بعد had to، والرابع استخدم has to وthis week."
+      },
+      {
+        id: 15,
+        level: "advanced",
+        levelLabel: "🟠 المستوى: متقدم",
+        topic: "الماضي المستمر مع الماضي البسيط ← الماضي التام المستمر",
+        promptAr: "حوّل الجملة التالية إلى غير المباشر:",
+        sentenceEn: 'Hassan said, "I was reading when the phone rang."',
+        options: [
+          "Hassan said that he was reading when the phone rang.",
+          "Hassan said that he had been reading when the phone rang.",
+          "Hassan said that he had been reading when the phone had rung.",
+          "Hassan said that he read when the phone rang."
+        ],
+        correctIndex: 1,
+        explanation: "الفعل المستمر الذي كان جارياً في الماضي (was reading) يتحول غالباً إلى الماضي التام المستمر (had been reading)، بينما يبقى الحدث القاطع (when the phone rang) غالباً كما هو في الماضي البسيط.",
+        distractorsNote: "البديل الأول لم يحوّل was reading إلى الماضي التام المستمر، والثالث غيّر rang أيضاً إلى ماضٍ تام، والرابع غيّر المعنى إلى ماضٍ بسيط."
+      },
+
+      // ---------------- المستوى 4: تحدي (الأسئلة 16 - 20) ----------------
+      {
+        id: 16,
+        level: "challenge",
+        levelLabel: "🟣 المستوى: تحدي",
+        topic: "am going to ← was going to + next month ← the following month",
+        promptAr: "اختر الصياغة الصحيحة في غير المباشر:",
+        sentenceEn: 'Laila said, "I am going to travel next month."',
+        options: [
+          "Laila said that she is going to travel the following month.",
+          "Laila said that she was going to travel next month.",
+          "Laila said that she was going to travel the following month.",
+          "Laila said that she would going to travel the following month."
+        ],
+        correctIndex: 2,
+        explanation: "تتحول (am going to travel) إلى (was going to travel) مع الضمير (she)، وتتحول (next month) إلى (the following month) أو (the next month).",
+        distractorsNote: "البديل الأول أبقى is going مضارعاً، والثاني لم يغيّر next month، والرابع أخطأ بتركيب would going to."
+      },
+      {
+        id: 17,
+        level: "challenge",
+        levelLabel: "🟣 المستوى: تحدي",
+        topic: "ضمائر الملكية والماضي التام + two weeks ago",
+        promptAr: "ما التحويل الصحيح للجملة التالية؟",
+        sentenceEn: 'The boys said, "Our team won the match two weeks ago."',
+        options: [
+          "The boys said that our team had won the match two weeks before.",
+          "The boys said that their team had won the match two weeks before.",
+          "The boys said that their team won the match two weeks ago.",
+          "The boys said that their team has won the match two weeks before."
+        ],
+        correctIndex: 1,
+        explanation: "ضمير الملكية (Our) يعود على (The boys) فيتحول إلى (their)، والماضي البسيط (won) يصبح (had won)، و(ago) تصبح (before).",
+        distractorsNote: "البديل الأول أبقى our دون تحويلها إلى their، والثالث لم يغيّر الزمن أو ago، والرابع استخدم المضارع التام has won."
+      },
+      {
+        id: 18,
+        level: "challenge",
+        levelLabel: "🟣 المستوى: تحدي",
+        topic: "المضارع التام مع never ← الماضي التام مع never",
+        promptAr: "اختر الجملة غير المباشرة الصحيحة:",
+        sentenceEn: 'Amr said to Nour, "I have never seen such a high mountain."',
+        options: [
+          "Amr told Nour that he never saw such a high mountain.",
+          "Amr told Nour that he had never seen such a high mountain.",
+          "Amr told Nour that he has never seen such a high mountain.",
+          "Amr told Nour that I had never seen such a high mountain."
+        ],
+        correctIndex: 1,
+        explanation: "تتحول (said to Nour) إلى (told Nour)، و(I) إلى (he)، و(have never seen) من المضارع التام إلى الماضي التام (had never seen).",
+        distractorsNote: "البديل الأول غيّره إلى ماضٍ بسيط فقط، والثالث أبقاه مضارعاً تاماً، والرابع لم يغيّر الضمير I إلى he."
+      },
+      {
+        id: 19,
+        level: "challenge",
+        levelLabel: "🟣 المستوى: تحدي",
+        topic: "الماضي التام يبقى كما هو في غير المباشر",
+        promptAr: "حوّل الجملة التالية إلى غير المباشر:",
+        sentenceEn: 'Tarek said, "I had already left before Sara arrived."',
+        options: [
+          "Tarek said that he had had already left before Sara arrived.",
+          "Tarek said that he has already left before Sara arrived.",
+          "Tarek said that he had already left before Sara arrived.",
+          "Tarek said that he left before Sara arrived."
+        ],
+        correctIndex: 2,
+        explanation: "الجملة الأصلية تحتوي بالفعل على الماضي التام (had already left)، والماضي التام لا يوجد زمن أقدم منه للرجوع إليه، لذلك يبقى كما هو (had already left) مع تحويل (I → he).",
+        distractorsNote: "البديل الأول كرر had خطأً، والثاني رجّعه إلى مضارع تام، والرابع حذفه وترك ماضياً بسيطاً."
+      },
+      {
+        id: 20,
+        level: "challenge",
+        levelLabel: "🟣 المستوى: تحدي",
+        topic: "المستقبل المستمر + tomorrow morning ← would be + the next morning",
+        promptAr: "اختر التحويل الأدق والأكثر صحة للجملة التالية:",
+        sentenceEn: 'Hany said, "We will be waiting for you at the station tomorrow morning."',
+        options: [
+          "Hany said that they would be waiting for me at the station tomorrow morning.",
+          "Hany said that they will be waiting for me at the station the next morning.",
+          "Hany said that they would be waiting for me at the station the next morning.",
+          "Hany said that we would be waiting for you at the station the next morning."
+        ],
+        correctIndex: 2,
+        explanation: "في المستقبل المستمر بعد فعل قول ماضٍ: تتحول (We → they)، وتتحول (will be waiting) إلى (would be waiting)، وتتحول (you → me) حسب سياق المخاطب، وتتحول (tomorrow morning) إلى (the next morning).",
+        distractorsNote: "البديل الأول لم يحوّل tomorrow morning، والثاني لم يحوّل will إلى would، والرابع أبقى الضمائر we وyou دون تحويل."
+      }
+    ];
+
+    /* =====================================================================
+       إدارة الحالة وحفظ التقدم في localStorage بدون إنترنت
+       ===================================================================== */
+    const STORAGE_KEYS = {
+      BEST_SCORE: "prep_reported_speech_best_score_v1",
+      SAVED_SESSION: "prep_reported_speech_session_v1",
+      SOUND_ENABLED: "prep_reported_speech_sound_v1",
+      STUDENT_NAME: "prep_reported_speech_student_name_v1"
+    };
+
+    const state = {
+      currentIndex: 0,
+      score: 0,
+      answers: Array(QUESTIONS.length).fill(null), // يخزن { selectedIndex, isCorrect } أو null
+      bestScore: 0,
+      soundEnabled: true,
+      activeFilter: "all",
+      studentName: ""
+    };
+
+    /* =====================================================================
+       مؤثرات صوتية بسيطة عبر Web Audio API (تعمل محلياً دون أي ملفات خارجية)
+       ===================================================================== */
+    let audioCtx = null;
+
+    function playTone(type) {
+      if (!state.soundEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === "correct") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.09); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.18); // G5
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else if (type === "wrong") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(175, now + 0.24);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.29);
+        } else if (type === "complete") {
+          osc.type = "triangle";
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+          });
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+          osc.start(now);
+          osc.stop(now + 0.56);
+        }
+      } catch (e) {
+        // فشل آمن في حال حظر الصوت أو عدم دعم المتصفح
+      }
+    }
+
+    /* =====================================================================
+       عناصر الواجهة (DOM Elements)
+       ===================================================================== */
+    const els = {
+      startScreen: document.getElementById("startScreen"),
+      gameScreen: document.getElementById("gameScreen"),
+      summaryScreen: document.getElementById("summaryScreen"),
+      bestScoreValue: document.getElementById("bestScoreValue"),
+      soundToggleBtn: document.getElementById("soundToggleBtn"),
+      soundIcon: document.getElementById("soundIcon"),
+      soundLabel: document.getElementById("soundLabel"),
+      startGameBtn: document.getElementById("startGameBtn"),
+      resumeGameBtn: document.getElementById("resumeGameBtn"),
+      studentNameInput: document.getElementById("studentNameInput"),
+      certStudentNameDisplay: document.getElementById("certStudentNameDisplay"),
+      questionCounter: document.getElementById("questionCounter"),
+      liveScoreText: document.getElementById("liveScoreText"),
+      progressBar: document.getElementById("progressBar"),
+      progressFill: document.getElementById("progressFill"),
+      levelBadge: document.getElementById("levelBadge"),
+      topicTag: document.getElementById("topicTag"),
+      questionPromptAr: document.getElementById("questionPromptAr"),
+      questionSentenceEn: document.getElementById("questionSentenceEn"),
+      optionsList: document.getElementById("optionsList"),
+      feedbackBox: document.getElementById("feedbackBox"),
+      feedbackHeader: document.getElementById("feedbackHeader"),
+      feedbackCorrectEn: document.getElementById("feedbackCorrectEn"),
+      feedbackExplanation: document.getElementById("feedbackExplanation"),
+      feedbackDistractors: document.getElementById("feedbackDistractors"),
+      shortcutHint: document.getElementById("shortcutHint"),
+      quitToStartBtn: document.getElementById("quitToStartBtn"),
+      nextQuestionBtn: document.getElementById("nextQuestionBtn"),
+      finalScoreNum: document.getElementById("finalScoreNum"),
+      finalPercentage: document.getElementById("finalPercentage"),
+      summaryTitle: document.getElementById("summaryTitle"),
+      encouragementMsg: document.getElementById("encouragementMsg"),
+      statCorrect: document.getElementById("statCorrect"),
+      statWrong: document.getElementById("statWrong"),
+      statBest: document.getElementById("statBest"),
+      playAgainBtn: document.getElementById("playAgainBtn"),
+      copyReportBtn: document.getElementById("copyReportBtn"),
+      wrongFilterCount: document.getElementById("wrongFilterCount"),
+      correctFilterCount: document.getElementById("correctFilterCount"),
+      reviewList: document.getElementById("reviewList"),
+      toastBanner: document.getElementById("toastBanner")
+    };
+
+    const OPTION_KEYS = ["A", "B", "C", "D"];
+
+    function showToast(message) {
+      els.toastBanner.textContent = message;
+      els.toastBanner.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        els.toastBanner.classList.remove("show");
+      }, 2800);
+    }
+
+    function loadSavedData() {
+      try {
+        const storedBest = parseInt(localStorage.getItem(STORAGE_KEYS.BEST_SCORE) || "0", 10);
+        if (!Number.isNaN(storedBest) && storedBest >= 0 && storedBest <= QUESTIONS.length) {
+          state.bestScore = storedBest;
+        }
+        const storedSound = localStorage.getItem(STORAGE_KEYS.SOUND_ENABLED);
+        if (storedSound !== null) {
+          state.soundEnabled = storedSound === "true";
+        }
+        const storedName = localStorage.getItem(STORAGE_KEYS.STUDENT_NAME);
+        if (storedName) {
+          state.studentName = storedName;
+          els.studentNameInput.value = storedName;
+        }
+      } catch (e) {
+        // تجاهل أخطاء التخزين المحلي في المتصفحات المقيدة
+      }
+      updateBestScoreUI();
+      updateSoundUI();
+      checkSavedSessionButton();
+    }
+
+    function syncStudentName() {
+      const val = (els.studentNameInput.value || "").trim();
+      state.studentName = val;
+      try {
+        if (val) {
+          localStorage.setItem(STORAGE_KEYS.STUDENT_NAME, val);
+        } else {
+          localStorage.removeItem(STORAGE_KEYS.STUDENT_NAME);
+        }
+      } catch (e) {}
+    }
+
+    function updateBestScoreUI() {
+      els.bestScoreValue.textContent = `${state.bestScore} / ${QUESTIONS.length}`;
+      els.statBest.textContent = `${state.bestScore} / ${QUESTIONS.length}`;
+    }
+
+    function updateSoundUI() {
+      els.soundToggleBtn.setAttribute("aria-pressed", String(state.soundEnabled));
+      els.soundIcon.textContent = state.soundEnabled ? "🔊" : "🔇";
+      els.soundLabel.textContent = state.soundEnabled ? "الصوت مفعل" : "الصوت مكتوم";
+    }
+
+    function saveSession() {
+      try {
+        const hasAnyAnswer = state.answers.some((a) => a !== null);
+        if (!hasAnyAnswer) {
+          localStorage.removeItem(STORAGE_KEYS.SAVED_SESSION);
+          return;
+        }
+        localStorage.setItem(
+          STORAGE_KEYS.SAVED_SESSION,
+          JSON.stringify({
+            currentIndex: state.currentIndex,
+            score: state.score,
+            answers: state.answers
+          })
+        );
+      } catch (e) {
+        // تجاهل
+      }
+    }
+
+    function checkSavedSessionButton() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.SAVED_SESSION);
+        if (!raw) {
+          els.resumeGameBtn.classList.add("hidden");
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.answers) && parsed.answers.some((a) => a !== null)) {
+          els.resumeGameBtn.classList.remove("hidden");
+        } else {
+          els.resumeGameBtn.classList.add("hidden");
+        }
+      } catch (e) {
+        els.resumeGameBtn.classList.add("hidden");
+      }
+    }
+
+    function switchScreen(target) {
+      els.startScreen.classList.add("hidden");
+      els.gameScreen.classList.add("hidden");
+      els.summaryScreen.classList.add("hidden");
+      target.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startNewGame() {
+      syncStudentName();
+      state.currentIndex = 0;
+      state.score = 0;
+      state.answers = Array(QUESTIONS.length).fill(null);
+      try {
+        localStorage.removeItem(STORAGE_KEYS.SAVED_SESSION);
+      } catch (e) {}
+      switchScreen(els.gameScreen);
+      renderQuestion();
+    }
+
+    function resumeSavedGame() {
+      syncStudentName();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.SAVED_SESSION);
+        if (!raw) return startNewGame();
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.answers) || parsed.answers.length !== QUESTIONS.length) {
+          return startNewGame();
+        }
+        state.answers = parsed.answers;
+        state.score = state.answers.filter((a) => a && a.isCorrect).length;
+        const firstUnanswered = state.answers.findIndex((a) => a === null);
+        state.currentIndex = firstUnanswered !== -1 ? firstUnanswered : Math.min(parsed.currentIndex || 0, QUESTIONS.length - 1);
+        switchScreen(els.gameScreen);
+        renderQuestion();
+        showToast("تم استكمال جولتك المحفوظة!");
+      } catch (e) {
+        startNewGame();
+      }
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[state.currentIndex];
+      const qNum = state.currentIndex + 1;
+      const existingAnswer = state.answers[state.currentIndex];
+
+      els.questionCounter.textContent = `السؤال ${qNum} من ${QUESTIONS.length}`;
+      els.liveScoreText.textContent = `${state.score} / ${QUESTIONS.length}`;
+      els.progressBar.setAttribute("aria-valuenow", String(qNum));
+      els.progressFill.style.width = `${(qNum / QUESTIONS.length) * 100}%`;
+
+      // شارة المستوى
+      els.levelBadge.className = "level-badge level-" + q.level;
+      els.levelBadge.textContent = q.levelLabel;
+      els.topicTag.textContent = `القاعدة: ${q.topic}`;
+
+      els.questionPromptAr.textContent = q.promptAr;
+      els.questionSentenceEn.textContent = q.sentenceEn;
+
+      // إنشاء أزرار الاختيارات
+      els.optionsList.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.dataset.index = String(idx);
+
+        const leftDiv = document.createElement("div");
+        leftDiv.className = "option-left";
+
+        const keySpan = document.createElement("span");
+        keySpan.className = "option-key";
+        keySpan.textContent = OPTION_KEYS[idx];
+
+        const textSpan = document.createElement("span");
+        textSpan.className = "option-text";
+        textSpan.textContent = optText;
+
+        leftDiv.appendChild(keySpan);
+        leftDiv.appendChild(textSpan);
+
+        const iconSpan = document.createElement("span");
+        iconSpan.className = "option-status-icon";
+
+        btn.appendChild(leftDiv);
+        btn.appendChild(iconSpan);
+
+        btn.addEventListener("click", () => handleSelectOption(idx));
+        els.optionsList.appendChild(btn);
+      });
+
+      // إعادة ضبط التغذية الراجعة وزر التالي
+      els.feedbackBox.classList.add("hidden");
+      els.nextQuestionBtn.classList.add("hidden");
+      els.nextQuestionBtn.textContent = qNum === QUESTIONS.length ? "عرض النتيجة النهائية 🏆" : "السؤال التالي ⬅️";
+      els.shortcutHint.textContent = "اختر أحد البدائل الأربعة (أو اضغط A / B / C / D من لوحة المفاتيح).";
+
+      // إذا كان السؤال قد تمت الإجابة عنه مسبقاً عند استكمال جلسة
+      if (existingAnswer !== null) {
+        applyAnsweredVisuals(existingAnswer.selectedIndex, existingAnswer.isCorrect, false);
+      }
+    }
+
+    function handleSelectOption(selectedIndex) {
+      if (state.answers[state.currentIndex] !== null) return;
+
+      const q = QUESTIONS[state.currentIndex];
+      const isCorrect = selectedIndex === q.correctIndex;
+
+      state.answers[state.currentIndex] = {
+        selectedIndex,
+        isCorrect
+      };
+
+      if (isCorrect) {
+        state.score += 1;
+        els.liveScoreText.textContent = `${state.score} / ${QUESTIONS.length}`;
+        playTone("correct");
+      } else {
+        playTone("wrong");
+      }
+
+      if (state.score > state.bestScore) {
+        state.bestScore = state.score;
+        try {
+          localStorage.setItem(STORAGE_KEYS.BEST_SCORE, String(state.bestScore));
+        } catch (e) {}
+        updateBestScoreUI();
+      }
+
+      saveSession();
+      applyAnsweredVisuals(selectedIndex, isCorrect, true);
+    }
+
+    function applyAnsweredVisuals(selectedIndex, isCorrect, isFreshSelection) {
+      const q = QUESTIONS[state.currentIndex];
+      const buttons = els.optionsList.querySelectorAll(".option-btn");
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        const iconEl = btn.querySelector(".option-status-icon");
+
+        if (idx === q.correctIndex) {
+          btn.classList.add("correct-choice");
+          iconEl.textContent = "✓ صحيح";
+        } else if (idx === selectedIndex && !isCorrect) {
+          btn.classList.add("wrong-choice");
+          iconEl.textContent = "✕ اختيارك";
+        } else {
+          btn.classList.add("dimmed-choice");
+        }
+      });
+
+      els.feedbackBox.classList.remove("hidden");
+      els.feedbackBox.classList.toggle("is-correct", isCorrect);
+      els.feedbackBox.classList.toggle("is-wrong", !isCorrect);
+
+      if (isCorrect) {
+        els.feedbackHeader.textContent = "🎉 أحسنت! إجابة صحيحة (+1 نقطة)";
+      } else {
+        els.feedbackHeader.textContent = "💡 ليست هذه الإجابة — تعلّم السبب الآن:";
+      }
+
+      els.feedbackCorrectEn.textContent = q.options[q.correctIndex];
+      els.feedbackExplanation.textContent = q.explanation;
+      els.feedbackDistractors.innerHTML = `<strong>لماذا أخطأت البدائل الأخرى؟</strong> ${escapeHtml(q.distractorsNote)}`;
+
+      els.nextQuestionBtn.classList.remove("hidden");
+      els.shortcutHint.textContent = isFreshSelection
+        ? "راجع الشرح ثم اضغط على السؤال التالي (أو Enter / Space)."
+        : "تمت الإجابة على هذا السؤال مسبقاً.";
+    }
+
+    function handleNextQuestion() {
+      if (state.answers[state.currentIndex] === null) {
+        showToast("اختر إجابة أولاً لتظهر لك النتيجة والشرح!");
+        return;
+      }
+
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        state.currentIndex += 1;
+        saveSession();
+        renderQuestion();
+      } else {
+        finishGame();
+      }
+    }
+
+    function finishGame() {
+      try {
+        localStorage.removeItem(STORAGE_KEYS.SAVED_SESSION);
+      } catch (e) {}
+      checkSavedSessionButton();
+
+      const total = QUESTIONS.length;
+      const correctCount = state.answers.filter((a) => a && a.isCorrect).length;
+      const wrongCount = total - correctCount;
+      const pct = Math.round((correctCount / total) * 100);
+
+      if (correctCount > state.bestScore) {
+        state.bestScore = correctCount;
+        try {
+          localStorage.setItem(STORAGE_KEYS.BEST_SCORE, String(state.bestScore));
+        } catch (e) {}
+      }
+      updateBestScoreUI();
+
+      els.finalScoreNum.textContent = String(correctCount);
+      els.finalPercentage.textContent = `النسبة المئوية: ${pct}%`;
+      const displayName = state.studentName ? state.studentName : "بطل المرحلة الإعدادية";
+      els.certStudentNameDisplay.textContent = `الطالب المتميز / ${displayName}`;
+      els.statCorrect.textContent = String(correctCount);
+      els.statWrong.textContent = String(wrongCount);
+      els.wrongFilterCount.textContent = String(wrongCount);
+      els.correctFilterCount.textContent = String(correctCount);
+
+      // رسالة تشجيعية مناسبة لطلاب المرحلة الإعدادية
+      let title = "عمل رائع!";
+      let msg = "";
+      if (correctCount === 20) {
+        title = "🏆 علامة كاملة! أنت بطل الكلام غير المباشر!";
+        msg = "مذهل جداً! أتقنت تحويل الجمل الخبرية من السهل حتى التحدي دون أي خطأ. استمر بهذا التفوق الرائع في اللغة الإنجليزية!";
+      } else if (correctCount >= 16) {
+        title = "🌟 أداء ممتاز جداً!";
+        msg = "رائع! لديك فهم قوي جداً لقواعد المباشر وغير المباشر والأزمنة والظروف. راجع الأخطاء البسيطة لتصل إلى 20 من 20 في المرة القادمة!";
+      } else if (correctCount >= 11) {
+        title = "👏 مستوى جيد جداً، وأنت على الطريق الصحيح!";
+        msg = "أحسنت على إكمال التحدي! انتبه جيداً لتحويل الضمائر وظروف الزمان والمكان بعد فعل القول الماضي، وستحقق درجة أعلى بكثير.";
+      } else {
+        title = "💪 بداية طيبة — كل محاولة تقربك من الإتقان!";
+        msg = "لا تقلق! قاعدة المباشر وغير المباشر تحتاج تركيزاً في الزمن والضمير. اقرأ شروحات الأخطاء بالأسفل ثم أعد المحاولة وستلاحظ فرقاً كبيراً!";
+      }
+
+      els.summaryTitle.textContent = title;
+      els.encouragementMsg.textContent = msg;
+
+      state.activeFilter = "all";
+      document.querySelectorAll(".filter-tab").forEach((tab) => {
+        tab.classList.toggle("active", tab.dataset.filter === "all");
+      });
+
+      renderReviewList();
+      switchScreen(els.summaryScreen);
+      playTone("complete");
+    }
+
+    function renderReviewList() {
+      els.reviewList.innerHTML = "";
+
+      const items = QUESTIONS.map((q, idx) => ({
+        q,
+        idx,
+        ans: state.answers[idx] || { selectedIndex: null, isCorrect: false }
+      })).filter((item) => {
+        if (state.activeFilter === "wrong") return !item.ans.isCorrect;
+        if (state.activeFilter === "correct") return item.ans.isCorrect;
+        return true;
+      });
+
+      if (items.length === 0) {
+        const emptyMsg = document.createElement("div");
+        emptyMsg.className = "feature-box";
+        emptyMsg.style.textAlign = "center";
+        emptyMsg.innerHTML = state.activeFilter === "wrong"
+          ? "<strong>🎉 لا توجد أخطاء!</strong><p>أجبت على جميع الأسئلة بشكل صحيح.</p>"
+          : "<strong>لا توجد أسئلة في هذا التصنيف حالياً.</strong>";
+        els.reviewList.appendChild(emptyMsg);
+        return;
+      }
+
+      items.forEach(({ q, idx, ans }) => {
+        const div = document.createElement("div");
+        div.className = `review-item ${ans.isCorrect ? "item-correct" : "item-wrong"}`;
+
+        const userChoiceText =
+          ans.selectedIndex !== null && q.options[ans.selectedIndex] !== undefined
+            ? q.options[ans.selectedIndex]
+            : "لم يتم اختيار إجابة";
+
+        const correctChoiceText = q.options[q.correctIndex];
+
+        div.innerHTML = `
+          <div class="review-item-head">
+            <span>السؤال ${idx + 1} • ${escapeHtml(q.levelLabel)}</span>
+            <span class="${ans.isCorrect ? "status-tag-ok" : "status-tag-bad"}">
+              ${ans.isCorrect ? "✓ صحيح" : "✕ يحتاج مراجعة"}
+            </span>
+          </div>
+          <div class="review-q-en" dir="ltr">${escapeHtml(q.sentenceEn)}</div>
+          <div class="review-answers-grid">
+            <div class="ans-box">
+              <span class="ans-title">إجابتك:</span>
+              <span class="ans-en" dir="ltr">${escapeHtml(userChoiceText)}</span>
+            </div>
+            <div class="ans-box">
+              <span class="ans-title" style="color:#15803d;">الإجابة الصحيحة:</span>
+              <span class="ans-en" dir="ltr">${escapeHtml(correctChoiceText)}</span>
+            </div>
+          </div>
+          <p style="font-size:0.9rem; color:#1e293b; margin-bottom:6px;"><strong>التوضيح:</strong> ${escapeHtml(q.explanation)}</p>
+          <p style="font-size:0.86rem; color:#475569;"><strong>تنبيه الأخطاء:</strong> ${escapeHtml(q.distractorsNote)}</p>
+        `;
+
+        els.reviewList.appendChild(div);
+      });
+    }
+
+    function buildTextReport() {
+      const correctCount = state.answers.filter((a) => a && a.isCorrect).length;
+      const pct = Math.round((correctCount / QUESTIONS.length) * 100);
+      const nowStr = new Date().toLocaleString("ar-EG");
+      const studentDisplay = state.studentName || "طالب بالمرحلة الإعدادية";
+
+      const lines = [
+        "محافظة أسوان - مركز كوم امبو - قرية سلوا بحري",
+        "مدرسة الشهيد أحمد إبراهيم حسب الله الإعدادية بنين",
+        "تقرير نتيجة لعبة الكلام المباشر وغير المباشر (الجملة الخبرية)",
+        `اسم الطالب: ${studentDisplay}`,
+        `التاريخ والوقت: ${nowStr}`,
+        `الدرجة: ${correctCount} من ${QUESTIONS.length} (${pct}%)`,
+        `أعلى درجة مسجلة: ${state.bestScore} من ${QUESTIONS.length}`,
+        "تصميم: ميس هويدا عبد العليم (معلم خبير لغة إنجليزية ورئيس فريق التحول الرقمي بالمدرسة)",
+        "وكيل المدرسة: الأستاذة سحر عبد الرسول | مدير المدرسة: الأستاذ عبد الله أحمد علي",
+        "----------------------------------------"
+      ];
+
+      QUESTIONS.forEach((q, i) => {
+        const ans = state.answers[i] || { selectedIndex: null, isCorrect: false };
+        const chosen = ans.selectedIndex !== null ? q.options[ans.selectedIndex] : "بدون إجابة";
+        const status = ans.isCorrect ? "[صحيح]" : "[خطأ]";
+        lines.push(`${i + 1}. ${status} ${q.sentenceEn}`);
+        if (!ans.isCorrect) {
+          lines.push(`   إجابتك: ${chosen}`);
+          lines.push(`   الصحيح: ${q.options[q.correctIndex]}`);
+        }
+      });
+
+      return lines.join("\n");
+    }
+
+    function copyReportToClipboard() {
+      const report = buildTextReport();
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard
+          .writeText(report)
+          .then(() => showToast("تم نسخ تقرير النتيجة إلى الحافظة بنجاح!"))
+          .catch(() => fallbackCopy(report));
+      } else {
+        fallbackCopy(report);
+      }
+    }
+
+    function fallbackCopy(text) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(ok ? "تم نسخ تقرير النتيجة إلى الحافظة!" : "تعذر النسخ تلقائياً في هذا المتصفح.");
+      } catch (e) {
+        showToast("تعذر النسخ تلقائياً في هذا المتصفح.");
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /* =====================================================================
+       ربط الأحداث ودعم اختصارات لوحة المفاتيح
+       ===================================================================== */
+    els.soundToggleBtn.addEventListener("click", () => {
+      state.soundEnabled = !state.soundEnabled;
+      try {
+        localStorage.setItem(STORAGE_KEYS.SOUND_ENABLED, String(state.soundEnabled));
+      } catch (e) {}
+      updateSoundUI();
+      showToast(state.soundEnabled ? "تم تفعيل المؤثرات الصوتية" : "تم كتم المؤثرات الصوتية");
+    });
+
+    els.startGameBtn.addEventListener("click", startNewGame);
+    els.resumeGameBtn.addEventListener("click", resumeSavedGame);
+    els.studentNameInput.addEventListener("input", syncStudentName);
+    els.nextQuestionBtn.addEventListener("click", handleNextQuestion);
+
+    els.quitToStartBtn.addEventListener("click", () => {
+      saveSession();
+      checkSavedSessionButton();
+      switchScreen(els.startScreen);
+    });
+
+    els.playAgainBtn.addEventListener("click", startNewGame);
+    els.copyReportBtn.addEventListener("click", copyReportToClipboard);
+
+    document.querySelectorAll(".filter-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        state.activeFilter = tab.dataset.filter;
+        document.querySelectorAll(".filter-tab").forEach((t) => {
+          t.classList.toggle("active", t === tab);
+        });
+        renderReviewList();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (els.gameScreen.classList.contains("hidden")) return;
+      const key = e.key.toLowerCase();
+      const indexMap = { a: 0, "1": 0, b: 1, "2": 1, c: 2, "3": 2, d: 3, "4": 3 };
+
+      if (key in indexMap && state.answers[state.currentIndex] === null) {
+        e.preventDefault();
+        handleSelectOption(indexMap[key]);
+      } else if ((e.key === "Enter" || e.key === " ") && state.answers[state.currentIndex] !== null) {
+        // تجنب التفعيل المزدوج إذا كان التركيز بالفعل على زر السؤال التالي
+        if (document.activeElement === els.nextQuestionBtn) return;
+        e.preventDefault();
+        handleNextQuestion();
+      }
+    });
+
+    // تهيئة التطبيق عند التحميل
+    loadSavedData();
+  </script>
+</body>
+</html>
